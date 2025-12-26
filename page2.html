@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Vidyaaa ❤️</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+        min-height: 100vh;
+        background: #ffd6e8;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    .card {
+        background: white;
+        width: 90%;
+        max-width: 800px;
+        display: flex;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        animation: fadeIn 2s ease;
+    }
+
+    .left {
+        width: 50%;
+        background-image: url("https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e");
+        background-size: cover;
+        background-position: center;
+    }
+
+    .right {
+        width: 50%;
+        padding: 30px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        animation: textFade 2s ease;
+    }
+
+    .right h2 {
+        color: #ff4d88;
+        margin-bottom: 15px;
+    }
+
+    .right p {
+        font-size: 1.1rem;
+        line-height: 1.6;
+        color: #444;
+    }
+
+    .right button {
+        margin-top: 25px;
+        padding: 12px;
+        border: none;
+        border-radius: 25px;
+        background: #ff4d88;
+        color: white;
+        font-size: 1rem;
+        cursor: pointer;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    @keyframes textFade {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .confetti {
+        position: fixed;
+        width: 8px;
+        height: 8px;
+        background: red;
+        animation: fall 3s linear forwards;
+    }
+
+    @keyframes fall {
+        0% { transform: translateY(-10px); opacity: 1; }
+        100% { transform: translateY(100vh); opacity: 0; }
+    }
+
+    @media(max-width: 700px) {
+        .card {
+            flex-direction: column;
+        }
+        .left, .right {
+            width: 100%;
+            height: 250px;
+        }
+        .right {
+            height: auto;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <div class="left"></div>
+    <div class="right">
+        <h2>My Dearest Vidyaaa ❤️</h2>
+        <p>
+            Meeting you was fate, becoming your friend was a choice,
+            but falling in love with you was beyond my control. ❤️
+        </p>
+        <button onclick="confetti()">Forever Us 🎉</button>
+    </div>
+</div>
+
+<script>
+    function confetti() {
+        for (let i = 0; i < 80; i++) {
+            let conf = document.createElement("div");
+            conf.className = "confetti";
+            conf.style.left = Math.random() * 100 + "vw";
+            conf.style.background = `hsl(${Math.random() * 360},100%,60%)`;
+            conf.style.animationDuration = (Math.random() * 2 + 2) + "s";
+            document.body.appendChild(conf);
+
+            setTimeout(() => {
+                conf.remove();
+            }, 3000);
+        }
+    }
+</script>
+
+</body>
+</html>
